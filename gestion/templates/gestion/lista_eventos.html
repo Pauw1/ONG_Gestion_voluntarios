@@ -1,0 +1,12 @@
+{% extends 'gestion/base.html' %}
+{% block content %}
+    <h2>Eventos Próximos</h2>
+    <a href="{% url 'crear_evento' %}" class="btn">➕ Crear Evento</a>
+    <ul>
+    {% for e in eventos %}
+        <li><strong>{{ e.titulo }}</strong> - {{ e.fecha }}</li>
+    {% empty %}
+        <li>No hay eventos.</li>
+    {% endfor %}
+    </ul>
+{% endblock %}

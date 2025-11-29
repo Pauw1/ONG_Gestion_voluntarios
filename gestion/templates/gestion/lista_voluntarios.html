@@ -1,0 +1,34 @@
+{% extends 'gestion/base.html' %}
+
+{% block content %}
+    <h2>Lista de Voluntarios Registrados</h2>
+    <a href="{% url 'crear_voluntario' %}" class="btn">➕ Nuevo Voluntario</a>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Teléfono</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for v in voluntarios %}
+            <tr>
+                <td>{{ v.nombre }}</td>
+                <td>{{ v.email }}</td>
+                <td>{{ v.telefono }}</td>
+                <td>
+                    <a href="{% url 'editar_voluntario' v.id %}" class="btn btn-warning">✏️ Editar</a>
+                    <a href="{% url 'eliminar_voluntario' v.id %}" class="btn btn-danger">🗑️ Eliminar</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">No hay voluntarios registrados aún.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
